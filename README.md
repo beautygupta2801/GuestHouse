@@ -1,16 +1,215 @@
-# React + Vite
+# Online Guest House Booking System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+The Online Guest House Booking System is a web-based application developed to simplify guest house room booking for visitors, alumni, and official guests.
 
-Currently, two official plugins are available:
+It allows users to:
+- Register/Login
+- View guest houses
+- Check room availability
+- Book rooms
+- Track booking status
+- Make online payment
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Admin can:
+- Approve bookings
+- Reject bookings
+- Manage requests
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+### Frontend
+- React.js
+- Tailwind CSS
+- Axios
+- React Router
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB
+
+### Payment Gateway
+- Razorpay (Test Mode)
+
+---
+
+## Project Structure
+
+```txt
+Guest/
+├── Frontend/
+├── Backend/
+```
+
+---
+
+## Installation Steps
+
+### Clone Repository
+
+```bash
+git clone your-repo-link
+```
+
+---
+
+### Frontend Setup
+
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+
+---
+
+### Backend Setup
+
+```bash
+cd Backend
+npm install
+npm run server
+```
+
+---
+
+## Environment Variables
+
+Create `.env` inside Backend:
+
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection
+RAZORPAY_KEY_ID=your_key
+RAZORPAY_KEY_SECRET=your_secret
+```
+
+---
+
+## API Routes
+
+### Auth
+
+Register:
+
+```txt
+POST /api/auth/register
+```
+
+Login:
+
+```txt
+POST /api/auth/login
+```
+
+---
+
+### Guest House
+
+Get all guest houses:
+
+```txt
+GET /api/guesthouses
+```
+
+Get rooms:
+
+```txt
+GET /api/guesthouses/:guestHouseId/rooms
+```
+
+---
+
+### Booking
+
+Create booking:
+
+```txt
+POST /api/bookings
+```
+
+User bookings:
+
+```txt
+GET /api/bookings/user/:userId
+```
+
+Admin bookings:
+
+```txt
+GET /api/bookings/admin/all
+```
+
+Update status:
+
+```txt
+PATCH /api/bookings/:bookingId/status
+```
+
+---
+
+### Payment
+
+Create order:
+
+```txt
+POST /api/payments/create-order
+```
+
+Payment success:
+
+```txt
+PATCH /api/payments/success/:bookingId
+```
+
+---
+
+## Booking Flow
+
+```txt
+Register/Login
+↓
+View Guest Houses
+↓
+Select Room
+↓
+Submit Booking
+↓
+Admin Approval
+↓
+Payment
+↓
+Booking Confirmed
+```
+
+---
+
+## Features
+
+- Authentication
+- Role-based access
+- Room booking
+- Admin dashboard
+- Razorpay integration
+- Booking history
+
+---
+
+## Future Scope
+
+- Email notification
+- Booking cancellation
+- Invoice generation
+- Analytics dashboard
+
+---
+
+## Authors
+
+- Your Name
+- Team Member Name
