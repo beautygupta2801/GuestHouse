@@ -211,5 +211,5 @@ Booking Confirmed
 
 ## Authors
 
-- Your Name
-- Team Member Name
+- Beauty
+- Ganika
